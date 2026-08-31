@@ -295,8 +295,7 @@ export default function PremiumNavPathPlatform() {
       <Toast />
     </div>
   );
-
-  // --- VIEW 1: LOGIN & REGISTRATION ---
+// --- VIEW 1: LOGIN & REGISTRATION ---
   if (currentView === 'login') {
     return (
       <div className="min-h-screen flex font-sans relative overflow-hidden bg-transparent">
@@ -323,7 +322,23 @@ export default function PremiumNavPathPlatform() {
 
         {/* Right Side: Glassmorphism Login Form */}
         <div className="w-full lg:w-1/2 flex items-center justify-center p-8 relative z-10">
-          <form onSubmit={handleAuthSubmit} className="w-full max-w-md bg-white/70 backdrop-blur-xl p-10 rounded-[2rem] shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-white/50">
+          <form 
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (authMode === 'login') {
+                // Enforce demo credentials
+                if ((authForm.phone === 'demo@navpath.com' || authForm.phone === 'demo') && authForm.password === 'demo') {
+                  setCurrentView('dashboard'); // Redirect to dashboard on success
+                } else {
+                  alert("Invalid credentials. Please use Email: demo@navpath.com and Password: demo");
+                }
+              } else {
+                // Allow registration to pass through to dashboard for the prototype
+                setCurrentView('dashboard');
+              }
+            }} 
+            className="w-full max-w-md bg-white/70 backdrop-blur-xl p-10 rounded-[2rem] shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-white/50"
+          >
             <div className="mb-8">
               <h3 className="text-2xl font-extrabold text-slate-900">{authMode === 'login' ? 'Welcome Back' : 'Start Your Journey'}</h3>
               <p className="text-sm text-slate-500 mt-2">Enter your details to access your dashboard.</p>
@@ -344,10 +359,10 @@ export default function PremiumNavPathPlatform() {
                 </div>
               )}
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Mobile Number</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Email or Mobile Number</label>
                 <input 
-                  type="tel" 
-                  placeholder="+91 98765 43210" 
+                  type="text" 
+                  placeholder="demo@navpath.com" 
                   value={authForm.phone}
                   onChange={(e) => setAuthForm({ ...authForm, phone: e.target.value })}
                   className="w-full bg-white/50 border border-slate-200 px-4 py-3 rounded-xl text-sm focus:outline-none focus:border-[#0B1E36] focus:bg-white transition-all" 
@@ -355,7 +370,7 @@ export default function PremiumNavPathPlatform() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">One Time Password</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Password</label>
                 <input 
                   type="password" 
                   placeholder="••••••••" 
@@ -392,7 +407,6 @@ export default function PremiumNavPathPlatform() {
       </div>
     );
   }
-
   // --- VIEW 2: DASHBOARD ---
   if (currentView === 'home') {
     return (
