@@ -408,7 +408,7 @@ export default function PremiumNavPathPlatform() {
     );
   }
   // --- VIEW 2: DASHBOARD ---
-  if (currentView === 'home') {
+  if (currentView === 'dashboard') {
     return (
       <Layout>
         <div className="max-w-6xl mx-auto">
@@ -417,6 +417,13 @@ export default function PremiumNavPathPlatform() {
               <h1 className="text-3xl font-extrabold text-slate-900">Welcome back, {userProfile.name}.</h1>
               <p className="text-slate-500 mt-1">You have 2 pending assignments and 1 upcoming mock test.</p>
             </div>
+            {/* Added a temporary logout button so you can go back to login */}
+            <button 
+              onClick={() => setCurrentView('login')}
+              className="px-4 py-2 bg-red-100 text-red-600 rounded-lg text-sm font-bold hover:bg-red-200 transition-colors"
+            >
+              Logout
+            </button>
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <div className="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col group">
@@ -462,7 +469,6 @@ export default function PremiumNavPathPlatform() {
       </Layout>
     );
   }
-
   // --- VIEW 3: PROFILE (DYNAMIC & EDITABLE) ---
   if (currentView === 'profile') {
     return (
