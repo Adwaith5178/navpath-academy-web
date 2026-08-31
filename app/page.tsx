@@ -50,7 +50,7 @@ export default function PremiumNavPathPlatform() {
       }, 1000);
     } else if (timeLeft === 0 && currentView === 'test') {
       showToast("Time expired! Automatically submitting test...");
-      setTimeout(() => setCurrentView('home'), 2000);
+      setTimeout(() => setCurrentView('dashboard'), 2000);
     }
     return () => clearInterval(timer);
   }, [currentView, timeLeft]);
@@ -87,7 +87,7 @@ export default function PremiumNavPathPlatform() {
       }
       showToast('Logged in successfully!');
     }
-    setCurrentView('home');
+    setCurrentView('dashboard');
   };
 
   const Toast = () => {
@@ -113,7 +113,7 @@ export default function PremiumNavPathPlatform() {
       <div className="p-6 border-b border-slate-700/50">
         <h2 
           className="text-2xl font-extrabold text-white flex items-center gap-2 cursor-pointer transition-transform duration-300 hover:scale-105" 
-          onClick={() => setCurrentView('home')}
+          onClick={() => setCurrentView('dashboard')}
         >
           <span className="text-[#D4AF37] text-3xl">⚓</span> NavPath
         </h2>
@@ -122,9 +122,9 @@ export default function PremiumNavPathPlatform() {
       
       <div className="flex-1 py-6 space-y-2 px-4 overflow-y-auto">
         <button 
-          onClick={() => setCurrentView('home')} 
+          onClick={() => setCurrentView('dashboard')} 
           className={`w-full text-left px-4 py-3 rounded-xl transition-all duration-300 font-medium flex items-center gap-3 transform hover:-translate-y-1 hover:shadow-xl ${
-            currentView === 'home' 
+            currentView === 'dashboard' 
               ? 'bg-[#D4AF37] text-[#0B1E36] font-bold shadow-lg shadow-yellow-500/20 scale-[1.02]' 
               : 'hover:bg-slate-800 hover:text-white hover:border-l-4 hover:border-[#D4AF37]'
           }`}
@@ -295,7 +295,8 @@ export default function PremiumNavPathPlatform() {
       <Toast />
     </div>
   );
-// --- VIEW 1: LOGIN & REGISTRATION ---
+
+  // --- VIEW 1: LOGIN & REGISTRATION ---
   if (currentView === 'login') {
     return (
       <div className="min-h-screen flex font-sans relative overflow-hidden bg-transparent">
@@ -319,7 +320,6 @@ export default function PremiumNavPathPlatform() {
             </p>
           </div>
         </div>
-
         {/* Right Side: Glassmorphism Login Form */}
         <div className="w-full lg:w-1/2 flex items-center justify-center p-8 relative z-10">
           <form 
@@ -407,6 +407,7 @@ export default function PremiumNavPathPlatform() {
       </div>
     );
   }
+
   // --- VIEW 2: DASHBOARD ---
   if (currentView === 'dashboard') {
     return (
@@ -417,7 +418,6 @@ export default function PremiumNavPathPlatform() {
               <h1 className="text-3xl font-extrabold text-slate-900">Welcome back, {userProfile.name}.</h1>
               <p className="text-slate-500 mt-1">You have 2 pending assignments and 1 upcoming mock test.</p>
             </div>
-            {/* Added a temporary logout button so you can go back to login */}
             <button 
               onClick={() => setCurrentView('login')}
               className="px-4 py-2 bg-red-100 text-red-600 rounded-lg text-sm font-bold hover:bg-red-200 transition-colors"
@@ -469,7 +469,8 @@ export default function PremiumNavPathPlatform() {
       </Layout>
     );
   }
-  // --- VIEW 3: PROFILE (DYNAMIC & EDITABLE) ---
+
+  // --- VIEW 3: PROFILE ---
   if (currentView === 'profile') {
     return (
       <Layout>
@@ -714,7 +715,7 @@ export default function PremiumNavPathPlatform() {
                 <div className="text-5xl font-extrabold text-[#0B1E36] mb-6">₹4,999</div>
                 <button onClick={() => {
                   showToast('Initiating Razorpay Checkout...');
-                  setTimeout(() => setCurrentView('home'), 1500);
+                  setTimeout(() => setCurrentView('dashboard'), 1500);
                 }} className="w-full bg-[#0B1E36] text-white py-4 rounded-xl font-bold text-lg hover:bg-[#152e4d] shadow-lg hover:shadow-xl transition-all">
                   Enroll Now
                 </button>
@@ -729,7 +730,7 @@ export default function PremiumNavPathPlatform() {
     );
   }
 
-  // --- VIEW 6: INTERACTIVE VIDEO LEARNING WITH PDF STUDY MATERIALS ---
+  // --- VIEW 6: VIDEO LEARNING ---
   if (currentView === 'video') {
     const videos = [
       { id: 1, title: "1. Bernoulli's Principle", time: "12:45" },
@@ -744,7 +745,7 @@ export default function PremiumNavPathPlatform() {
     return (
       <div className="min-h-screen bg-[#0f172a] text-slate-300 font-sans flex flex-col relative">
         <div className="bg-[#020617] border-b border-slate-800 py-4 px-6 flex justify-between items-center z-50">
-          <button onClick={() => setCurrentView('home')} className="flex items-center gap-2 text-slate-400 hover:text-white transition-colors">
+          <button onClick={() => setCurrentView('dashboard')} className="flex items-center gap-2 text-slate-400 hover:text-white transition-colors">
             <span>←</span> Dashboard
           </button>
           <div className="font-bold text-white tracking-wide">Module 4: Fluid Mechanics</div>
@@ -880,7 +881,7 @@ export default function PremiumNavPathPlatform() {
             <span className="text-[#D4AF37] text-3xl">⚓</span>
             <span className="font-extrabold text-slate-900 text-xl tracking-tight">NavPath Exam Gateway</span>
           </div>
-          <button onClick={() => setCurrentView('home')} className="text-slate-500 font-medium hover:text-[#0B1E36]">
+          <button onClick={() => setCurrentView('dashboard')} className="text-slate-500 font-medium hover:text-[#0B1E36]">
             Cancel & Return
           </button>
         </div>
@@ -917,10 +918,25 @@ export default function PremiumNavPathPlatform() {
     );
   }
 
-  // --- VIEW 9: INTERACTIVE MOCK TEST WITH LIVE COUNTDOWN ---
+  // --- VIEW 9: INTERACTIVE MOCK TEST ---
   if (currentView === 'test') {
+    const questions = [
+      {
+        id: 1,
+        text: "According to Bernoulli's Principle, for an incompressible, non-viscous fluid, the total mechanical energy along a streamline remains constant. What happens to static pressure as fluid velocity increases?",
+        options: ["Static pressure increases", "Static pressure decreases", "Static pressure remains constant", "Static pressure becomes zero"]
+      },
+      {
+        id: 2,
+        text: "What is the SI unit of dynamic viscosity?",
+        options: ["Pascal-second (Pa·s)", "Newton per meter (N/m)", "Joule per second (J/s)", "Watt per meter-kelvin (W/m·K)"]
+      }
+    ];
+
+    const currentQData = questions.find(q => q.id === currentQuestion) || questions[0];
+
     const handleNext = () => {
-      if (currentQuestion < 15) {
+      if (currentQuestion < questions.length) {
         setCurrentQuestion(curr => curr + 1);
       } else {
         showToast("End of test reached.");
@@ -940,140 +956,83 @@ export default function PremiumNavPathPlatform() {
     const handleOptionSelect = (optionIndex: number) => {
       setTestAnswers(prev => ({ ...prev, [currentQuestion]: optionIndex }));
       if (!answeredQs.includes(currentQuestion)) {
-        setAnsweredQs([...answeredQs, currentQuestion]);
+        setAnsweredQs(prev => [...prev, currentQuestion]);
       }
     };
-    const currentOptions = currentQuestion % 2 !== 0 
-      ? ["Minimum", "Maximum", "Zero", "Infinite"] 
-      : ["Weight of the object", "Weight of displaced fluid", "Volume of the object", "Density of the object"];
-    const selectedOption = testAnswers[currentQuestion];
 
     return (
-      <div className="min-h-screen bg-slate-50 font-sans flex flex-col relative">
-        <div className="bg-white border-b border-slate-200 py-4 px-8 flex justify-between items-center shadow-sm sticky top-0 z-50">
-          <div className="flex flex-col">
-            <span className="font-bold text-slate-900 text-lg">IMU CET Mock Test 2</span>
-            <span className="text-xs text-slate-500 font-medium">Physics Section</span>
+      <div className="min-h-screen bg-slate-900 text-white font-sans flex flex-col">
+        {/* Test Header */}
+        <div className="bg-slate-800 border-b border-slate-700 px-8 py-4 flex justify-between items-center sticky top-0 z-50">
+          <div>
+            <h2 className="text-xl font-bold">Physics Mock Test</h2>
+            <p className="text-xs text-slate-400">IMU CET Foundation Exam</p>
           </div>
-          <div className={`flex items-center gap-2 px-4 py-2 rounded-lg font-bold border transition-colors ${timeLeft < 300 ? 'bg-red-100 text-red-600 border-red-200 animate-pulse' : 'bg-slate-100 text-[#0B1E36] border-slate-200'}`}>
-            <span className="text-xl">⏱️</span> 
-            <span className="font-mono text-lg">{formatTime(timeLeft)}</span>
+          <div className="bg-slate-900 px-4 py-2 rounded-xl border border-slate-700 text-[#D4AF37] font-mono font-bold text-lg">
+            ⏱️ {formatTime(timeLeft)}
           </div>
-          <button onClick={() => { showToast('Test Submitted!'); setTimeout(() => setCurrentView('home'), 1500); }} className="bg-[#0B1E36] text-white px-6 py-2 rounded-lg font-bold shadow-md hover:bg-[#152e4d] transition-colors">
-            Submit Test
+          <button 
+            onClick={() => {
+              showToast("Test submitted successfully!");
+              setCurrentView('dashboard');
+            }}
+            className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-5 py-2 rounded-lg text-sm transition-colors"
+          >
+            Submit Exam
           </button>
         </div>
 
-        <div className="flex-1 flex max-w-7xl mx-auto w-full p-8 gap-8">
-          <div className="flex-1 bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between">
-            <div className="p-8">
-              <div className="flex justify-between items-center mb-6">
-                <h3 className="font-bold text-xl text-slate-800">Question {currentQuestion}</h3>
-                <span className="text-sm font-bold text-slate-400 bg-slate-100 px-3 py-1 rounded-md">+1 Marks / -0.25 Marks</span>
-              </div>
-              <p className="text-slate-800 text-lg leading-relaxed mb-8 font-medium">
-                {currentQuestion % 2 !== 0 
-                  ? "An incompressible fluid flows through a horizontal pipe of varying cross-section. If the pressure is minimum, then the velocity of the fluid is:"
-                  : "According to Archimedes' principle, the buoyant force on an object submerged in a fluid is equal to:"}
-              </p>
-              
-              <div className="space-y-4">
-                {currentOptions.map((option, idx) => {
-                  const isSelected = selectedOption === idx;
-                  return (
-                    <label 
-                      key={idx} 
-                      className={`flex items-center p-4 rounded-xl cursor-pointer transition-all ${
-                        isSelected 
-                          ? 'border-2 border-[#0B1E36] bg-blue-50 shadow-sm relative overflow-hidden' 
-                          : 'border border-slate-200 hover:bg-slate-50 group'
-                      }`}
-                    >
-                      <input 
-                        type="radio" 
-                        name={`answer-${currentQuestion}`} 
-                        checked={isSelected}
-                        onChange={() => handleOptionSelect(idx)}
-                        className="hidden" 
-                      />
-                      
-                      {isSelected && <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#0B1E36]"></div>}
-                      
-                      <div className={`w-6 h-6 rounded-full border-2 mr-4 flex items-center justify-center transition-colors ${
-                        isSelected ? 'border-[#0B1E36] bg-[#0B1E36]' : 'border-slate-300 group-hover:border-[#0B1E36]'
-                      }`}>
-                        {isSelected && <div className="w-2 h-2 bg-white rounded-full"></div>}
-                      </div>
-                      <span className="font-medium text-slate-700">{option}</span>
-                    </label>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="p-6 bg-slate-50 border-t border-slate-200 flex justify-between items-center rounded-b-2xl">
-              <button 
-                onClick={handlePrev} 
-                disabled={currentQuestion === 1}
-                className={`px-5 py-2.5 rounded-lg font-bold text-sm border transition-all ${currentQuestion === 1 ? 'border-slate-200 text-slate-300 cursor-not-allowed' : 'border-slate-300 text-slate-700 hover:bg-slate-100'}`}
-              >
-                ← Previous
-              </button>
-              
-              <div className="flex gap-3">
+        {/* Test Body */}
+        <div className="flex-1 flex overflow-hidden">
+          <div className="flex-1 p-8 overflow-y-auto">
+            <div className="max-w-3xl mx-auto space-y-6">
+              <div className="flex justify-between items-center">
+                <span className="text-sm font-bold text-slate-400">Question {currentQuestion} of {questions.length}</span>
                 <button 
-                  onClick={handleMark}
-                  className={`px-5 py-2.5 rounded-lg font-bold text-sm border transition-all ${markedQs.includes(currentQuestion) ? 'bg-amber-100 border-amber-300 text-amber-800' : 'border-amber-300 text-amber-600 hover:bg-amber-50'}`}
+                  onClick={handleMark} 
+                  className={`text-xs font-bold px-3 py-1.5 rounded-lg border transition-colors ${markedQs.includes(currentQuestion) ? 'bg-amber-500/20 text-amber-400 border-amber-500/40' : 'border-slate-700 text-slate-400 hover:text-white'}`}
                 >
-                  {markedQs.includes(currentQuestion) ? '★ Marked for Review' : '☆ Mark for Review'}
+                  {markedQs.includes(currentQuestion) ? '★ Marked' : '☆ Mark for Review'}
+                </button>
+              </div>
+
+              <div className="text-lg font-medium leading-relaxed bg-slate-800/50 p-6 rounded-2xl border border-slate-800">
+                {currentQData.text}
+              </div>
+
+              <div className="space-y-3">
+                {currentQData.options.map((opt, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => handleOptionSelect(idx)}
+                    className={`w-full text-left p-4 rounded-xl border transition-all text-sm font-medium flex items-center justify-between ${
+                      testAnswers[currentQuestion] === idx 
+                        ? 'bg-[#0B1E36] border-[#D4AF37] text-white shadow-lg' 
+                        : 'bg-slate-800/30 border-slate-800 text-slate-300 hover:bg-slate-800'
+                    }`}
+                  >
+                    <span>{opt}</span>
+                    <span className={`w-5 h-5 rounded-full border flex items-center justify-center text-xs ${testAnswers[currentQuestion] === idx ? 'border-[#D4AF37] bg-[#D4AF37] text-[#0B1E36] font-bold' : 'border-slate-600'}`}>
+                      {String.fromCharCode(65 + idx)}
+                    </span>
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex justify-between pt-6 border-t border-slate-800">
+                <button 
+                  onClick={handlePrev} 
+                  disabled={currentQuestion === 1}
+                  className={`px-6 py-2.5 rounded-xl font-bold text-sm border ${currentQuestion === 1 ? 'border-slate-800 text-slate-600 cursor-not-allowed' : 'border-slate-700 text-white hover:bg-slate-800'}`}
+                >
+                  Previous
                 </button>
                 <button 
                   onClick={handleNext}
-                  className="bg-[#0B1E36] text-white px-6 py-2.5 rounded-lg font-bold text-sm hover:bg-[#152e4d] transition-colors shadow-sm"
+                  className="px-6 py-2.5 rounded-xl font-bold text-sm bg-[#D4AF37] text-[#0B1E36] hover:bg-yellow-400 transition-colors"
                 >
-                  Save & Next →
+                  Next Question
                 </button>
-              </div>
-            </div>
-          </div>
-
-          {/* QUESTION PALETTE SIDEBAR */}
-          <div className="w-72 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col justify-between">
-            <div>
-              <h4 className="font-bold text-slate-900 mb-4 border-b border-slate-100 pb-3">Question Palette</h4>
-              <div className="grid grid-cols-4 gap-2 mb-6">
-                {Array.from({ length: 15 }, (_, i) => i + 1).map((num) => {
-                  const isCurrent = currentQuestion === num;
-                  const isAnswered = answeredQs.includes(num);
-                  const isMarked = markedQs.includes(num);
-
-                  let bgClass = "bg-slate-100 text-slate-600 hover:bg-slate-200";
-                  if (isCurrent) bgClass = "bg-[#0B1E36] text-white ring-2 ring-[#D4AF37]";
-                  else if (isMarked) bgClass = "bg-amber-500 text-white";
-                  else if (isAnswered) bgClass = "bg-emerald-600 text-white";
-
-                  return (
-                    <button
-                      key={num}
-                      onClick={() => setCurrentQuestion(num)}
-                      className={`w-11 h-11 rounded-lg font-bold text-sm transition-all flex items-center justify-center ${bgClass}`}
-                    >
-                      {num}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="space-y-2 border-t border-slate-100 pt-4 text-xs font-semibold text-slate-600">
-              <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full bg-emerald-600"></span> Answered ({answeredQs.length})
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full bg-amber-500"></span> Marked ({markedQs.length})
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full bg-slate-200"></span> Unvisited ({15 - answeredQs.length})
               </div>
             </div>
           </div>
@@ -1083,5 +1042,6 @@ export default function PremiumNavPathPlatform() {
     );
   }
 
+  // Fallback view reset to dashboard
   return null;
 }
